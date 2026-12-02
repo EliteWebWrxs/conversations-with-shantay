@@ -1,30 +1,43 @@
 {
+  "name": "conversations-with-shantay",
   "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "imports": {
+    "#lib": "./src/lib/index.ts",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "package": "svelte-kit package",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./jsconfig.json",
-    "check:watch": "svelte-check --tsconfig ./jsconfig.json --watch",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "lint": "prettier --check .",
     "format": "prettier --write ."
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "1.0.0-next.65",
-    "@sveltejs/kit": "1.0.0-next.428",
-    "@types/cookie": "^0.5.1",
-    "prettier": "^2.6.2",
-    "prettier-plugin-svelte": "^2.7.0",
-    "svelte": "^3.46.0",
-    "svelte-check": "^2.7.1",
-    "typescript": "^4.7.4",
-    "vite": "^3.0.8"
-  },
-  "type": "module",
-  "dependencies": {
-    "@fontsource/fira-mono": "^4.5.0",
-    "cookie": "^0.4.1",
-    "web-vitals": "^2.1.4"
+    "@fontsource/oxygen": "^5.3.0",
+    "@fontsource/rufina": "^5.3.0",
+    "@lucide/svelte": "^1.86.0",
+    "@sveltejs/adapter-auto": "^9.0.0",
+    "@sveltejs/enhanced-img": "^1.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "bits-ui": "^2.22.0",
+    "cn": "^0.5.2",
+    "prettier": "^3.10.1",
+    "prettier-plugin-svelte": "^4.2.0",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "shadcn-svelte": "^1.8.2",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.9",
+    "tailwind-variants": "^4.1.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
   }
 }
