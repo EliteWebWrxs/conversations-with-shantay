@@ -13,7 +13,7 @@
     />
 
     <div>
-      <h2 class="font-serif text-3xl font-bold md:text-[2rem]">HOW I CAN HELP</h2>
+      <h2 class="font-serif text-3xl font-bold uppercase md:text-[2rem]">How I Can Help</h2>
       <Separator class="mt-5 mb-8 h-[3px]! w-3/4! bg-brand-orange" />
       <p class="text-base leading-relaxed md:text-lg">
         I offer personalized coaching services designed to empower you through each step of your
