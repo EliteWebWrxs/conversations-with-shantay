@@ -26,6 +26,7 @@
           slogan: site.tagline,
           url: `${origin}/`,
           image: ogImage,
+          logo: `${origin}/icon-512.png`,
           founder: { '@id': person },
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
