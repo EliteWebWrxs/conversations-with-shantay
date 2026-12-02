@@ -9,9 +9,9 @@
 
 /*
  * Brand palette from the original Conversations with Shantay page:
- *   orange  #ffa500 — buttons, rules, icons, booking heading
- *   blush   #ffebea — alternating section bands, callout
- *   slate   #737373 — hero backdrop behind the café photo
+ *   orange  #ffa500: buttons, rules, icons, booking heading
+ *   blush   #ffebea: alternating section bands, callout
+ *   slate   #737373: hero backdrop behind the café photo
  */
 :root {
   --brand-orange: #ffa500;

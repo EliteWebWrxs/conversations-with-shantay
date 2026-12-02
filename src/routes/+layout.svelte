@@ -24,6 +24,20 @@
           legalName: site.legalName,
           description: site.description,
           slogan: site.tagline,
+          areaServed: [
+            { '@type': 'Place', name: `${site.serviceArea.region}, ${site.serviceArea.state}` },
+            ...site.serviceArea.cities.map((city) => ({
+              '@type': 'City',
+              name: city,
+              containedInPlace: { '@type': 'State', name: site.serviceArea.state }
+            })),
+            { '@type': 'Country', name: 'United States' }
+          ],
+          availableChannel: {
+            '@type': 'ServiceChannel',
+            name: 'Online sessions',
+            serviceUrl: site.bookingUrl
+          },
           url: `${origin}/`,
           image: ogImage,
           logo: `${origin}/icon-512.png`,
@@ -47,6 +61,7 @@
           '@type': 'Person',
           '@id': person,
           name: site.author,
+          honorificSuffix: 'MSW',
           jobTitle: site.jobTitle,
           worksFor: { '@id': org },
           url: `${origin}/`

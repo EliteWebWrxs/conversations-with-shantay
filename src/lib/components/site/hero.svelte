@@ -1,5 +1,7 @@
 <script lang="ts">
   import { Button } from '#lib/components/ui/button/index.js';
+  import { site } from '#lib/site.js';
+  import MapPin from '@lucide/svelte/icons/map-pin';
   import heroCafe from '#lib/assets/hero-cafe.png?enhanced';
   import logo from '#lib/assets/logo.png?enhanced';
 </script>
@@ -16,7 +18,7 @@
   <div class="mx-auto flex max-w-5xl flex-col items-center px-5 pt-8 pb-10 text-center text-white">
     <enhanced:img
       src={logo}
-      alt="Conversations with Shantay — Make it happen. Let's talk!"
+      alt="Conversations with Shantay. Make it happen. Let's talk!"
       sizes="160px"
       class="h-auto w-28 md:w-36"
     />
@@ -26,6 +28,10 @@
     </h1>
     <p class="mt-2 font-serif text-xl leading-snug text-balance md:text-[1.75rem]">
       Create Lasting Change with Personalized Coaching and Support
+    </p>
+    <p class="mt-3 flex items-center gap-1.5 text-sm font-bold tracking-wide md:text-base">
+      <MapPin class="size-4 text-brand-orange" aria-hidden="true" />
+      {site.serviceArea.summary}
     </p>
 
     <Button

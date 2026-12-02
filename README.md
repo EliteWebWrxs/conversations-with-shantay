@@ -29,4 +29,4 @@ SvelteKit 3 uses `#lib/...` subpath imports (declared in `package.json` `imports
 
 ## Booking calendar
 
-Set `bookingEmbedUrl` in `src/lib/site.ts` to the booking widget URL, and the calendar appears under **Book a Complimentary Discovery Call**. The hero button scrolls to that section.
+Set `bookingUrl` in `src/lib/site.ts` to the Calendly event link, and the calendar is embedded under **Book a Complimentary Discovery Call**. The hero button scrolls to that section.

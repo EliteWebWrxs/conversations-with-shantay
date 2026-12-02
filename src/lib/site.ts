@@ -2,13 +2,20 @@ export const site = {
   name: 'Conversations with Shantay',
   legalName: 'Conversations with Shantay, LLC',
   /** Browser tab / search result title (aim for under ~60 characters). */
-  title: 'Life & Wellness Coaching | Conversations with Shantay',
-  /** Search result snippet (aim for 120–160 characters). */
+  title: 'Tampa Bay Coaching & Workshops | Conversations with Shantay',
+  /** Search result snippet (aim for 120 to 160 characters). */
   description:
-    'Life coaching with Shantay Glover, backed by 12 years of therapy practice. Gain clarity, build confidence and create lasting change. Book a free call.',
+    'Coaching, workshops and consulting in the Tampa Bay area and online with Shantay M. Glover, MSW. Build clarity, confidence and lasting growth.',
   tagline: 'Create Lasting Change with Personalized Coaching and Support',
-  author: 'Shantay Glover',
-  jobTitle: 'Wellness & Health Life Coach',
+  author: 'Shantay M. Glover',
+  jobTitle: 'Coach and Mentor',
+  /** Where clients are served: shown on the page and listed in the structured data. */
+  serviceArea: {
+    summary: 'Serving the Tampa Bay area and clients everywhere online',
+    region: 'Tampa Bay Area',
+    cities: ['Tampa', 'St. Petersburg', 'Clearwater', 'Brandon', 'Wesley Chapel'],
+    state: 'Florida'
+  },
   /**
    * The production origin, e.g. 'https://www.example.com' (no trailing slash). Used for the
    * canonical URL, Open Graph URLs, sitemap and robots.txt. When empty, the origin of the current
@@ -17,13 +24,8 @@ export const site = {
   url: 'https://conversationswithshantay.com',
   ogImage: { path: '/og-image.jpg', width: 1299, height: 844, alt: 'Conversations with Shantay' },
   themeColor: '#ffa500',
-  /**
-   * Booking calendar embed (e.g. a LeadConnector / GoHighLevel booking widget URL like
-   * https://api.leadconnectorhq.com/widget/booking/<calendarId>). The original page used a
-   * "Test Calendar" placeholder whose public widget no longer resolves, so this is empty until
-   * the real calendar is published. When set, the calendar renders in the booking section.
-   */
-  bookingEmbedUrl: ''
+  /** Calendly event for the free discovery call, embedded in the booking section. */
+  bookingUrl: 'https://calendly.com/thegentlereset66/30min'
 };
 
 /** The site's origin: the configured production URL, or the given request origin as fallback. */
