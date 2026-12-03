@@ -16,7 +16,20 @@
           'hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground',
         destructive:
           'bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30',
-        link: 'text-primary underline-offset-4 hover:underline'
+        link: 'text-primary underline-offset-4 hover:underline',
+        // Brand buttons (Conversations with Shantay). All lift slightly and gain a shadow on hover.
+        /** Main call to action on light backgrounds: gold with a burgundy outline. */
+        brand:
+          'border-2 border-brand-burgundy bg-brand-gold text-brand-burgundy-dark shadow-lg hover:-translate-y-0.5 hover:bg-brand-burgundy hover:text-brand-ivory hover:shadow-xl',
+        /** Main call to action on dark (burgundy) backgrounds: gold, turning ivory on hover. */
+        'brand-light':
+          'border-2 border-brand-gold bg-brand-gold text-brand-burgundy-dark shadow-lg hover:-translate-y-0.5 hover:border-brand-ivory hover:bg-brand-ivory hover:shadow-xl',
+        /** Second choice on light backgrounds: burgundy outline. */
+        'brand-outline':
+          'border-2 border-brand-burgundy bg-transparent text-brand-burgundy shadow-md hover:-translate-y-0.5 hover:bg-brand-burgundy hover:text-brand-ivory hover:shadow-xl',
+        /** Second choice on dark (burgundy) backgrounds: gold outline. */
+        'brand-outline-light':
+          'border-2 border-brand-gold bg-transparent text-brand-ivory shadow-md hover:-translate-y-0.5 hover:bg-brand-gold hover:text-brand-burgundy-dark hover:shadow-xl'
       },
       size: {
         default:
@@ -29,7 +42,9 @@
           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
         'icon-sm':
           'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
-        'icon-lg': 'size-9'
+        'icon-lg': 'size-9',
+        /** Large rounded brand button with an icon. */
+        pill: 'h-auto w-full gap-2.5 rounded-full px-8 py-3.5 font-serif text-lg font-bold whitespace-normal sm:w-auto md:text-xl [&_svg:not([class*=size-])]:size-5'
       }
     },
     defaultVariants: {

@@ -1,8 +1,8 @@
 <script lang="ts">
   import '../app.css';
   import { page } from '$app/state';
-  import { services } from '#lib/services.js';
-  import { site, siteOrigin } from '#lib/site.js';
+  import { upcomingGatherings } from '#lib/gatherings.js';
+  import { site, siteOrigin, socialLinks, venueAddress } from '#lib/site.js';
 
   let { children } = $props();
 
@@ -10,61 +10,114 @@
   const canonical = $derived(origin + page.url.pathname);
   const ogImage = $derived(origin + site.ogImage.path);
 
-  // Structured data (schema.org) describing the business, the coach and the site.
+  // Structured data (schema.org): the organization, its founder, the site and upcoming gatherings.
   const jsonLd = $derived.by(() => {
+    const sameAs = socialLinks.map((profile) => profile.url);
     const org = `${origin}/#organization`;
     const person = `${origin}/#shantay`;
+    const { gatherings, serviceArea } = site;
+    const { venue } = gatherings;
+    const place = {
+      '@type': 'Place',
+      name: venue.name,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: venue.street,
+        addressLocality: venue.city,
+        addressRegion: venue.state,
+        postalCode: venue.postalCode,
+        addressCountry: 'US'
+      }
+    };
+    const events = upcomingGatherings(3).map((date) => ({
+      '@type': 'Event',
+      '@id': `${origin}/#gathering-${date}`,
+      name: 'The Change Series: Monthly Gathering',
+      description: `A monthly personal growth gathering with a new topic, guided conversation and interactive activity, at ${venue.name}, ${venueAddress()}.`,
+      startDate: date,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: place,
+      image: ogImage,
+      url: `${origin}/#monthly-gatherings`,
+      organizer: { '@id': org },
+      performer: { '@id': person },
+      offers: {
+        '@type': 'Offer',
+        price: gatherings.price,
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: gatherings.paymentUrl || `${origin}/#monthly-gatherings`
+      }
+    }));
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'ProfessionalService',
+          '@type': 'Organization',
           '@id': org,
           name: site.name,
           legalName: site.legalName,
           description: site.description,
           slogan: site.tagline,
-          areaServed: [
-            { '@type': 'Place', name: `${site.serviceArea.region}, ${site.serviceArea.state}` },
-            ...site.serviceArea.cities.map((city) => ({
-              '@type': 'City',
-              name: city,
-              containedInPlace: { '@type': 'State', name: site.serviceArea.state }
-            })),
-            { '@type': 'Country', name: 'United States' }
-          ],
-          availableChannel: {
-            '@type': 'ServiceChannel',
-            name: 'Online sessions',
-            serviceUrl: site.bookingUrl
-          },
           url: `${origin}/`,
           image: ogImage,
           logo: `${origin}/icon-512.png`,
           founder: { '@id': person },
+          sameAs,
+          areaServed: [
+            { '@type': 'Place', name: `${serviceArea.region}, ${serviceArea.state}` },
+            ...serviceArea.cities.map((city) => ({
+              '@type': 'City',
+              name: city,
+              containedInPlace: { '@type': 'State', name: serviceArea.state }
+            }))
+          ],
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
-            name: 'Life coaching services',
-            itemListElement: services.map((service) => ({
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: service.title,
-                description: service.body,
-                serviceType: 'Life coaching',
-                provider: { '@id': org }
+            name: 'The Change Series',
+            itemListElement: [
+              {
+                '@type': 'Offer',
+                price: gatherings.price,
+                priceCurrency: 'USD',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'The Change Series: Monthly In-Person Gatherings',
+                  description: `${gatherings.schedule} at ${venue.name}, ${venueAddress()}.`,
+                  provider: { '@id': org }
+                }
+              },
+              {
+                '@type': 'Offer',
+                price: site.virtual.price,
+                priceCurrency: 'USD',
+                availability: 'https://schema.org/PreOrder',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'The Change Series: Eight-Week Virtual Experience',
+                  description:
+                    'An upcoming eight-week virtual personal growth program with video lessons, a workbook, reflection exercises, group conversations and accountability.',
+                  provider: { '@id': org }
+                }
               }
-            }))
+            ]
           }
         },
         {
           '@type': 'Person',
           '@id': person,
           name: site.author,
-          honorificSuffix: 'MSW',
+          honorificSuffix: site.credentials,
+          hasCredential: {
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: 'degree',
+            name: 'Master of Social Work (MSW)'
+          },
           jobTitle: site.jobTitle,
           worksFor: { '@id': org },
-          url: `${origin}/`
+          sameAs,
+          url: `${origin}/#about`
         },
         {
           '@type': 'WebSite',
@@ -73,7 +126,8 @@
           url: `${origin}/`,
           inLanguage: 'en',
           publisher: { '@id': org }
-        }
+        },
+        ...events
       ]
     };
     // Escape "<" so the JSON can never close the script tag early.

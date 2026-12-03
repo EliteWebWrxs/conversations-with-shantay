@@ -8,34 +8,37 @@
 @import '@fontsource/rufina/700.css';
 
 /*
- * Brand palette from the original Conversations with Shantay page:
- *   orange  #ffa500: buttons, rules, icons, booking heading
- *   blush   #ffebea: alternating section bands, callout
- *   slate   #737373: hero backdrop behind the café photo
+ * Brand palette, sampled from Shantay's branded photo:
+ *   burgundy #791233: headings, buttons, links, hero and call-to-action bands
+ *   gold     #dfb854: decorative rules, borders and icons (not body text: too light on cream)
+ *   cream    #fcede5: alternating section bands, callouts
+ *   ivory    #fcf6f0: page background
  */
 :root {
-  --brand-orange: #ffa500;
-  --brand-blush: #ffebea;
-  --brand-slate: #737373;
+  --brand-burgundy: #791233;
+  --brand-burgundy-dark: #5a0d26;
+  --brand-gold: #dfb854;
+  --brand-cream: #fcede5;
+  --brand-ivory: #fcf6f0;
 
-  --background: #ffffff;
-  --foreground: #000000;
-  --card: #ffffff;
-  --card-foreground: #000000;
-  --popover: #ffffff;
-  --popover-foreground: #000000;
-  --primary: var(--brand-orange);
-  --primary-foreground: #ffffff;
-  --secondary: var(--brand-blush);
-  --secondary-foreground: #000000;
-  --muted: var(--brand-blush);
-  --muted-foreground: #404040;
-  --accent: var(--brand-blush);
-  --accent-foreground: #000000;
+  --background: var(--brand-ivory);
+  --foreground: #2a1a1f;
+  --card: #fffdfb;
+  --card-foreground: #2a1a1f;
+  --popover: #fffdfb;
+  --popover-foreground: #2a1a1f;
+  --primary: var(--brand-burgundy);
+  --primary-foreground: var(--brand-ivory);
+  --secondary: var(--brand-cream);
+  --secondary-foreground: #2a1a1f;
+  --muted: var(--brand-cream);
+  --muted-foreground: #5b4a50;
+  --accent: var(--brand-cream);
+  --accent-foreground: #2a1a1f;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: var(--brand-orange);
-  --input: oklch(0.922 0 0);
-  --ring: var(--brand-orange);
+  --border: var(--brand-gold);
+  --input: #d9c4b8;
+  --ring: var(--brand-burgundy);
   --radius: 0.75rem;
 }
 
@@ -43,9 +46,11 @@
   --font-sans: 'Oxygen', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Rufina', ui-serif, Georgia, serif;
 
-  --color-brand-orange: var(--brand-orange);
-  --color-brand-blush: var(--brand-blush);
-  --color-brand-slate: var(--brand-slate);
+  --color-brand-burgundy: var(--brand-burgundy);
+  --color-brand-burgundy-dark: var(--brand-burgundy-dark);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-ivory: var(--brand-ivory);
 
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -80,6 +85,8 @@
   }
   html {
     @apply scroll-smooth font-sans;
+    /* Keep section headings clear of the sticky header when jumping to an anchor. */
+    scroll-padding-top: 5.5rem;
   }
   body {
     @apply bg-background text-foreground antialiased;

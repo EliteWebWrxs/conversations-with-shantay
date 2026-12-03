@@ -1,19 +1,29 @@
 <script lang="ts">
-  import About from '#lib/components/site/about.svelte';
-  import BookCall from '#lib/components/site/book-call.svelte';
+  import AboutShantay from '#lib/components/site/about-shantay.svelte';
+  import ChangeSeries from '#lib/components/site/change-series.svelte';
+  import ContactForm from '#lib/components/site/contact-form.svelte';
+  import EightWeek from '#lib/components/site/eight-week.svelte';
+  import FindYourPlace from '#lib/components/site/find-your-place.svelte';
   import Hero from '#lib/components/site/hero.svelte';
-  import HowICanHelp from '#lib/components/site/how-i-can-help.svelte';
-  import Services from '#lib/components/site/services.svelte';
+  import MonthlyGatherings from '#lib/components/site/monthly-gatherings.svelte';
   import SiteFooter from '#lib/components/site/site-footer.svelte';
-  import Transformation from '#lib/components/site/transformation.svelte';
+  import SiteHeader from '#lib/components/site/site-header.svelte';
+  import Testimonials from '#lib/components/site/testimonials.svelte';
+  import Welcome from '#lib/components/site/welcome.svelte';
+
+  let { form } = $props();
 </script>
 
+<SiteHeader />
 <main>
   <Hero />
-  <About />
-  <HowICanHelp />
-  <Services />
-  <Transformation />
-  <BookCall />
+  <Welcome />
+  <AboutShantay />
+  <Testimonials />
+  <ChangeSeries />
+  <MonthlyGatherings />
+  <EightWeek />
+  <FindYourPlace />
+  <ContactForm {form} />
 </main>
 <SiteFooter />
